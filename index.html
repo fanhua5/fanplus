@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="涅槃筛选" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>涅槃筛选 · A股</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">涅</span>
+      <div>
+        <div class="title">涅槃筛选</div>
+        <div class="sub" id="tradeDate">数据加载中…</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="screen">涅槃筛选</button>
+    <button class="tab" data-view="prospect">蓄势筛选</button>
+    <button class="tab" data-view="records">筛选记录</button>
+    <button class="tab" data-view="watch">我的自选</button>
+  </nav>
+
+  <main>
+    <!-- 筛选 -->
+    <section id="view-screen" class="view active">
+      <div class="card">
+        <div class="card-head">
+          <h2>筛选条件</h2>
+          <div class="head-acts">
+            <button class="link-btn" id="btnRefresh">刷新数据</button>
+            <button class="link-btn" id="toggleCfg">高级设置 ▾</button>
+          </div>
+        </div>
+        <div class="notice hidden" id="tradeNotice"></div>
+        <p class="hint" id="cfgSummary"></p>
+        <div class="cfg-panel hidden" id="cfgPanel"></div>
+        <button class="primary" id="btnScreen">开始筛选</button>
+        <div class="progress hidden" id="progress">
+          <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+          <div class="progress-text" id="progressText"></div>
+        </div>
+      </div>
+
+      <div class="result-head hidden" id="resultHead">
+        <span id="resultSummary"></span>
+      </div>
+      <div id="results" class="list"></div>
+    </section>
+
+    <!-- 蓄势筛选 -->
+    <section id="view-prospect" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h2>蓄势条件</h2>
+          <div class="head-acts">
+            <button class="link-btn" id="toggleProspectCfg">高级设置 ▾</button>
+          </div>
+        </div>
+        <p class="hint">蓄势：涨停后次日被压力位压制，经若干交易日后回到压力位下方一点点，蓄势待发。</p>
+        <p class="hint" id="prospectSummary"></p>
+        <div class="cfg-panel hidden" id="prospectPanel"></div>
+        <button class="primary" id="btnProspect">开始蓄势筛选</button>
+        <div class="progress hidden" id="prospectProgress">
+          <div class="bar"><div class="bar-fill" id="prospectBarFill"></div></div>
+          <div class="progress-text" id="prospectProgressText"></div>
+        </div>
+      </div>
+
+      <div class="result-head hidden" id="prospectHead">
+        <span id="prospectResultSummary"></span>
+      </div>
+      <div id="prospectResults" class="list"></div>
+    </section>
+
+    <!-- 记录 -->
+    <section id="view-records" class="view">
+      <div class="toolbar">
+        <label class="chk-all"><input type="checkbox" id="recAll" /><span>全选</span></label>
+        <div class="toolbar-acts">
+          <button class="mini" id="recDelSel">删除选中</button>
+          <button class="mini danger" id="recClear">一键清空</button>
+        </div>
+      </div>
+      <div id="records" class="list"></div>
+    </section>
+
+    <!-- 自选 -->
+    <section id="view-watch" class="view">
+      <div class="toolbar">
+        <span class="toolbar-title" id="watchCount">我的自选</span>
+        <div class="toolbar-acts">
+          <button class="mini danger" id="watchClear">一键清空</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="watchSearch" type="search" placeholder="搜索代码或名称，如 600519 / 茅台" />
+        <button class="mini" id="btnSearch">搜索</button>
+      </div>
+      <div id="searchResults" class="list"></div>
+      <div id="watch" class="list"></div>
+    </section>
+  </main>
+
+  <!-- 个股详情弹层 -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-mask" data-close="1"></div>
+    <div class="modal-body">
+      <button class="modal-close" data-close="1">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- 纯前端数据层（顺序：数据源 → 算法 → 存储 → 本地 API → UI） -->
+  <script src="./datasource.js"></script>
+  <script src="./screener.js"></script>
+  <script src="./store.js"></script>
+  <script src="./local-api.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

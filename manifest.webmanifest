@@ -1,0 +1,20 @@
+{
+  "name": "涅槃筛选 · A股",
+  "short_name": "涅槃筛选",
+  "description": "A股涨停后调整突破筛选（涅槃筛选）· 纯前端、无需服务器",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
